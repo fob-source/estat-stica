@@ -1,9 +1,11 @@
-import plotly.graph_objects as go
-from functions.plot import download_data
+import streamlit as st
+from functions.plot import plot_history
 
-df = download_data('AMD')
+ticker = st.sidebar.text_input(
+    'Chose the ticker:', value = 'AAPL'
+)
 
-df['MA9'] = df['Close'].rolling(9).mean()
-df['MA72'] = df['Close'].rolling(72).mean() 
+st.title(f'stock price from {ticker}')
 
-fig = go.Figure()
+fig = plot_history(ticker)
+st.plotly_chart(fig)
